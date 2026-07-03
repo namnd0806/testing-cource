@@ -17,8 +17,9 @@
 **Tổng quan phân loại Testing**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'18px', 'fontFamily':'Arial'}}}%%
 mindmap
-  root((Software<br/>Testing))
+  root((Kiểm thử<br/>phần mềm<br/>Software Testing))
     Functional
       Smoke Testing
       Sanity Testing
@@ -34,7 +35,7 @@ mindmap
       Security
       Usability
       Compatibility
-    Other Types
+    Khác
       Exploratory
       Ad-hoc
       Re-testing
@@ -186,22 +187,23 @@ graph TD
 ### 7.2. Non-Functional Testing
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'18px', 'fontFamily':'Arial'}}}%%
 mindmap
-  root((Non-Functional<br/>Testing))
-    Performance
+  root((Non-Functional<br/>Testing<br/>Kiểm thử<br/>phi chức năng))
+    Performance - Hiệu năng
       Load Testing
       Stress Testing
       Endurance
       Spike Testing
-    Security
+    Security - Bảo mật
       Penetration
       Vulnerability Scan
       Authentication
-    Usability
+    Usability - Dễ dùng
       User-friendly
       Navigation
       UI/UX
-    Compatibility
+    Compatibility - Tương thích
       Browser
       OS
       Device

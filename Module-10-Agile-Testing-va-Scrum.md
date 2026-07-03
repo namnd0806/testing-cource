@@ -19,30 +19,32 @@
 **Agile Manifesto Values**:
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'18px', 'fontFamily':'Arial'}}}%%
 mindmap
   root((Agile<br/>Manifesto))
-    1[Individuals & Interactions<br/>> Processes & Tools]
-    2[Working Software<br/>> Documentation]
-    3[Customer Collaboration<br/>> Contract Negotiation]
-    4[Responding to Change<br/>> Following a Plan]
+    1[Con người & Tương tác<br/>> Quy trình & Công cụ]
+    2[Phần mềm chạy được<br/>> Tài liệu đầy đủ]
+    3[Hợp tác với khách hàng<br/>> Đàm phán hợp đồng]
+    4[Thích ứng với thay đổi<br/>> Theo kế hoạch cứng nhắc]
 ```
 
 **Agile Testing Principles**:
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph TD
-    A[🤝 Whole Team<br/>Responsibility] --> Center[Agile<br/>Testing]
-    B[⏪ Shift-Left<br/>Test Early] --> Center
-    C[🔄 Continuous<br/>Feedback] --> Center
-    D[🎯 Embrace<br/>Change] --> Center
-    E[💬 Collaboration<br/>> Documentation] --> Center
+    A["🤝 Trách nhiệm<br/>chung của cả team"] --> Center["Agile<br/>Testing"]
+    B["⏪ Test sớm<br/>Shift-Left"] --> Center
+    C["🔄 Phản hồi<br/>liên tục"] --> Center
+    D["🎯 Chấp nhận<br/>thay đổi"] --> Center
+    E["💬 Hợp tác<br/>> Tài liệu"] --> Center
     
-    style Center fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
-    style A fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
-    style B fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style C fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
-    style D fill:#ffe0b2,stroke:#ef6c00,stroke-width:2px
-    style E fill:#ffccbc,stroke:#d84315,stroke-width:2px
+    style Center fill:#d9eeff,stroke:#1565c0,stroke-width:4px,color:#000
+    style A fill:#d9f3d9,stroke:#2e7d32,stroke-width:3px,color:#000
+    style B fill:#fff8dd,stroke:#f57f17,stroke-width:3px,color:#000
+    style C fill:#f0dff5,stroke:#6a1b9a,stroke-width:3px,color:#000
+    style D fill:#ffe5cc,stroke:#ef6c00,stroke-width:3px,color:#000
+    style E fill:#ffd9cc,stroke:#d84315,stroke-width:3px,color:#000
 ```
 
 **Agile Testing Quadrants** (Brian Marick):

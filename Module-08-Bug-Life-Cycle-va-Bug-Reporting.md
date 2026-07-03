@@ -19,9 +19,10 @@
 **Vòng đời của một Bug từ lúc phát hiện đến khi đóng**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'18px', 'fontFamily':'Arial'}}}%%
 stateDiagram-v2
     [*] --> New: QA phát hiện bug
-    New --> Assigned: Assign cho Dev
+    New --> Assigned: Giao cho Dev
     Assigned --> Open: Dev bắt đầu fix
     Open --> Fixed: Dev fix xong
     Fixed --> Retest: QA test lại
@@ -43,11 +44,11 @@ stateDiagram-v2
     end note
     
     note right of Fixed
-        Dev update status
+        Dev cập nhật trạng thái
     end note
     
     note right of Closed
-        Bug resolved!
+        Bug đã giải quyết!
     end note
 ```
 
@@ -69,30 +70,31 @@ stateDiagram-v2
 ### 8.2. Severity vs Priority
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph TD
-    subgraph "Severity (Technical Impact)"
-        S1[🔴 Critical<br/>App crash, Data loss]
-        S2[🟠 Major<br/>Major function broken]
-        S3[🟡 Minor<br/>Minor issues]
-        S4[🔵 Trivial<br/>UI typos]
+    subgraph "Severity - Mức độ nghiêm trọng về kỹ thuật"
+        S1["🔴 Critical<br/>App crash, mất dữ liệu"]
+        S2["🟠 Major<br/>Chức năng chính lỗi"]
+        S3["🟡 Minor<br/>Lỗi nhỏ"]
+        S4["🔵 Trivial<br/>Lỗi rất nhỏ, typo"]
     end
     
-    subgraph "Priority (Business Impact)"
-        P1[⚡ P1 - Immediate<br/>Fix ngay lập tức]
-        P2[🔥 P2 - High<br/>Fix trong sprint]
-        P3[📋 P3 - Medium<br/>Fix sprint sau]
-        P4[📌 P4 - Low<br/>Fix khi có time]
+    subgraph "Priority - Mức độ ưu tiên về nghiệp vụ"
+        P1["⚡ P1 - Immediate<br/>Fix ngay lập tức"]
+        P2["🔥 P2 - High<br/>Fix trong sprint"]
+        P3["📋 P3 - Medium<br/>Fix sprint sau"]
+        P4["📌 P4 - Low<br/>Fix khi có time"]
     end
     
-    style S1 fill:#ffcdd2,stroke:#c62828,stroke-width:3px
-    style S2 fill:#ffe0b2,stroke:#ef6c00,stroke-width:2px
-    style S3 fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style S4 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    style S1 fill:#ffdddd,stroke:#c62828,stroke-width:4px,color:#000
+    style S2 fill:#ffe5cc,stroke:#ef6c00,stroke-width:3px,color:#000
+    style S3 fill:#fff8dd,stroke:#f57f17,stroke-width:3px,color:#000
+    style S4 fill:#d9eeff,stroke:#1565c0,stroke-width:3px,color:#000
     
-    style P1 fill:#ffcdd2,stroke:#c62828,stroke-width:3px
-    style P2 fill:#ffe0b2,stroke:#ef6c00,stroke-width:2px
-    style P3 fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style P4 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    style P1 fill:#ffdddd,stroke:#c62828,stroke-width:4px,color:#000
+    style P2 fill:#ffe5cc,stroke:#ef6c00,stroke-width:3px,color:#000
+    style P3 fill:#fff8dd,stroke:#f57f17,stroke-width:3px,color:#000
+    style P4 fill:#d9eeff,stroke:#1565c0,stroke-width:3px,color:#000
 ```
 
 #### Severity (Technical Impact)

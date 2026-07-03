@@ -19,23 +19,24 @@
 **Test Management Process**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 flowchart TD
-    A[📋 Test Planning] --> B[✍️ Test Case<br/>Development]
-    B --> C[⚙️ Environment<br/>Setup]
-    C --> D[🧪 Test<br/>Execution]
-    D --> E[📊 Defect<br/>Tracking]
-    E --> F[🔄 Retest &<br/>Regression]
-    F --> G[📈 Test<br/>Reporting]
-    G --> H[✅ Test<br/>Closure]
+    A["📋 LẬP KẾ HOẠCH<br/>Test Planning"] --> B["✍️ PHÁT TRIỂN<br/>TEST CASE<br/>Test Case Dev"]
+    B --> C["⚙️ CHUẨN BỊ<br/>MÔI TRƯỜNG<br/>Environment Setup"]
+    C --> D["🧪 THỰC THI<br/>TEST<br/>Test Execution"]
+    D --> E["📊 THEO DÕI<br/>LỖI<br/>Defect Tracking"]
+    E --> F["🔄 TEST LẠI &<br/>REGRESSION<br/>Retest & Regression"]
+    F --> G["📈 BÁO CÁO<br/>TEST<br/>Test Reporting"]
+    G --> H["✅ KẾT THÚC<br/>TEST<br/>Test Closure"]
     
-    style A fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
-    style B fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
-    style C fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-    style D fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style E fill:#ffccbc,stroke:#d84315,stroke-width:2px
-    style F fill:#ffe0b2,stroke:#ef6c00,stroke-width:2px
-    style G fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
-    style H fill:#a5d6a7,stroke:#2e7d32,stroke-width:3px
+    style A fill:#d9eeff,stroke:#1565c0,stroke-width:4px,color:#000
+    style B fill:#f0dff5,stroke:#6a1b9a,stroke-width:3px,color:#000
+    style C fill:#ffe5cc,stroke:#ef6c00,stroke-width:3px,color:#000
+    style D fill:#fff8dd,stroke:#f57f17,stroke-width:3px,color:#000
+    style E fill:#ffd9cc,stroke:#d84315,stroke-width:3px,color:#000
+    style F fill:#ffe5cc,stroke:#ef6c00,stroke-width:3px,color:#000
+    style G fill:#d9f3d9,stroke:#2e7d32,stroke-width:3px,color:#000
+    style H fill:#b3e6b3,stroke:#2e7d32,stroke-width:4px,color:#000
 ```
 
 **Definition**: Document mô tả scope, approach, resources, và schedule của testing activities.
@@ -43,32 +44,33 @@ flowchart TD
 **Test Plan Components**:
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'18px', 'fontFamily':'Arial'}}}%%
 mindmap
   root((Test Plan))
-    Scope
-      Test Items
-      Features to Test
-      Features NOT to Test
-    Approach
+    Phạm vi
+      Mục test
+      Tính năng test
+      Tính năng KHÔNG test
+    Cách tiếp cận
       Manual Testing
-      Automation Strategy
-      Tools
-    Resources
-      Team members
-      Hardware
-      Software
-    Schedule
+      Chiến lược Automation
+      Công cụ
+    Nguồn lực
+      Thành viên
+      Phần cứng
+      Phần mềm
+    Lịch trình
       Timeline
       Milestones
       Dependencies
-    Criteria
+    Tiêu chí
       Entry Criteria
       Exit Criteria
       Suspension Criteria
-    Risks
-      Technical Risks
-      Resource Risks
-      Mitigation Plans
+    Rủi ro
+      Rủi ro kỹ thuật
+      Rủi ro nguồn lực
+      Kế hoạch giảm thiểu
 ```
 
 **Test Plan gồm**:
@@ -136,30 +138,31 @@ Exit Criteria:
 **Test Execution Workflow**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 flowchart TD
-    Start([Start Testing]) --> Review[📖 Review<br/>Test Cases]
-    Review --> Setup[⚙️ Verify<br/>Environment]
-    Setup --> Exec[▶️ Execute<br/>Test Cases]
+    Start(["Bắt đầu Testing"]) --> Review["📖 Review<br/>Test Cases"]
+    Review --> Setup["⚙️ Kiểm tra<br/>Môi trường"]
+    Setup --> Exec["▶️ Thực thi<br/>Test Cases"]
     
-    Exec --> Check{Result?}
-    Check -->|Pass| Pass[✅ Mark Pass]
-    Check -->|Fail| Fail[❌ Log Bug]
-    Check -->|Blocked| Block[⏸️ Mark Blocked]
+    Exec --> Check{"Kết quả?"}
+    Check -->|Pass| Pass["✅ Đánh dấu Pass"]
+    Check -->|Fail| Fail["❌ Tạo Bug Report"]
+    Check -->|Blocked| Block["⏸️ Đánh dấu Blocked"]
     
-    Pass --> Next{More TCs?}
+    Pass --> Next{"Còn TCs<br/>nữa?"}
     Fail --> Next
     Block --> Next
     
-    Next -->|Yes| Exec
-    Next -->|No| Summary[📊 Update<br/>Summary]
-    Summary --> Report[📈 Generate<br/>Report]
+    Next -->|Có| Exec
+    Next -->|Không| Summary["📊 Cập nhật<br/>Tổng kết"]
+    Summary --> Report["📈 Tạo<br/>Report"]
     
-    style Start fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    style Exec fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style Pass fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
-    style Fail fill:#ffcdd2,stroke:#c62828,stroke-width:2px
-    style Block fill:#ffe0b2,stroke:#ef6c00,stroke-width:2px
-    style Report fill:#a5d6a7,stroke:#2e7d32,stroke-width:2px
+    style Start fill:#d9eeff,stroke:#1565c0,stroke-width:3px,color:#000
+    style Exec fill:#fff8dd,stroke:#f57f17,stroke-width:3px,color:#000
+    style Pass fill:#d9f3d9,stroke:#2e7d32,stroke-width:3px,color:#000
+    style Fail fill:#ffdddd,stroke:#c62828,stroke-width:3px,color:#000
+    style Block fill:#ffe5cc,stroke:#ef6c00,stroke-width:3px,color:#000
+    style Report fill:#b3e6b3,stroke:#2e7d32,stroke-width:3px,color:#000
 ```
 
 **Process**:
