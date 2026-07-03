@@ -17,49 +17,51 @@
 **Software Testing Life Cycle - 6 Giai đoạn**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph TD
-    A[1️⃣ REQUIREMENT<br/>ANALYSIS<br/>📋 Phân tích yêu cầu] --> B[2️⃣ TEST<br/>PLANNING<br/>📝 Lập kế hoạch test]
-    B --> C[3️⃣ TEST CASE<br/>DEVELOPMENT<br/>✍️ Viết test case]
-    C --> D[4️⃣ TEST ENVIRONMENT<br/>SETUP<br/>⚙️ Chuẩn bị môi trường]
-    D --> E[5️⃣ TEST<br/>EXECUTION<br/>🧪 Thực thi test]
-    E --> F[6️⃣ TEST<br/>CLOSURE<br/>📊 Kết thúc test]
+    A["1️⃣ PHÂN TÍCH<br/>YÊU CẦU<br/>📋 Requirement<br/>Analysis"] --> B["2️⃣ LẬP KẾ HOẠCH<br/>TEST<br/>📝 Test Planning"]
+    B --> C["3️⃣ THIẾT KẾ<br/>TEST CASE<br/>✍️ Test Case<br/>Development"]
+    C --> D["4️⃣ CHUẨN BỊ<br/>MÔI TRƯỜNG<br/>⚙️ Test Environment<br/>Setup"]
+    D --> E["5️⃣ THỰC THI<br/>TEST<br/>🧪 Test Execution"]
+    E --> F["6️⃣ KẾT THÚC<br/>TEST<br/>📊 Test Closure"]
     
-    style A fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
-    style B fill:#f3e5f5,stroke:#6a1b9a,stroke-width:3px
-    style C fill:#fff3e0,stroke:#ef6c00,stroke-width:3px
-    style D fill:#e8f5e9,stroke:#2e7d32,stroke-width:3px
-    style E fill:#fff9c4,stroke:#f57f17,stroke-width:3px
-    style F fill:#ffebee,stroke:#c62828,stroke-width:3px
+    style A fill:#d9eeff,stroke:#1565c0,stroke-width:4px,color:#000
+    style B fill:#f0dff5,stroke:#6a1b9a,stroke-width:4px,color:#000
+    style C fill:#ffe5cc,stroke:#ef6c00,stroke-width:4px,color:#000
+    style D fill:#d4f1d4,stroke:#2e7d32,stroke-width:4px,color:#000
+    style E fill:#fff8dd,stroke:#f57f17,stroke-width:4px,color:#000
+    style F fill:#ffe8e8,stroke:#c62828,stroke-width:4px,color:#000
 ```
 
 **Entry & Exit Criteria Flow**:
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'18px', 'fontFamily':'Arial'}}}%%
 flowchart LR
-    subgraph Phase1["1️⃣ Requirement Analysis"]
-        E1[Entry:<br/>Requirements docs] --> A1[Activities:<br/>Review & Analyze] --> X1[Exit:<br/>RTM created]
+    subgraph Phase1["1️⃣ Phân tích yêu cầu"]
+        E1["Điều kiện bắt đầu:<br/>Có tài liệu yêu cầu"] --> A1["Hoạt động:<br/>Đọc & Phân tích"] --> X1["Điều kiện kết thúc:<br/>Tạo xong RTM"]
     end
     
-    subgraph Phase2["2️⃣ Test Planning"]
-        E2[Entry:<br/>RTM] --> A2[Activities:<br/>Define strategy] --> X2[Exit:<br/>Test Plan]
+    subgraph Phase2["2️⃣ Lập kế hoạch test"]
+        E2["Điều kiện bắt đầu:<br/>Có RTM"] --> A2["Hoạt động:<br/>Lập chiến lược"] --> X2["Điều kiện kết thúc:<br/>Test Plan xong"]
     end
     
-    subgraph Phase3["3️⃣ Test Case Development"]
-        E3[Entry:<br/>Test Plan] --> A3[Activities:<br/>Write test cases] --> X3[Exit:<br/>Test Cases]
+    subgraph Phase3["3️⃣ Thiết kế test case"]
+        E3["Điều kiện bắt đầu:<br/>Có Test Plan"] --> A3["Hoạt động:<br/>Viết test cases"] --> X3["Điều kiện kết thúc:<br/>Test Cases xong"]
     end
     
     Phase1 --> Phase2
     Phase2 --> Phase3
     
-    style E1 fill:#e8f5e9,stroke:#2e7d32
-    style A1 fill:#fff9c4,stroke:#f57f17
-    style X1 fill:#ffcdd2,stroke:#c62828
-    style E2 fill:#e8f5e9,stroke:#2e7d32
-    style A2 fill:#fff9c4,stroke:#f57f17
-    style X2 fill:#ffcdd2,stroke:#c62828
-    style E3 fill:#e8f5e9,stroke:#2e7d32
-    style A3 fill:#fff9c4,stroke:#f57f17
-    style X3 fill:#ffcdd2,stroke:#c62828
+    style E1 fill:#d4f1d4,stroke:#2e7d32,stroke-width:2px,color:#000
+    style A1 fill:#fff8dd,stroke:#f57f17,stroke-width:2px,color:#000
+    style X1 fill:#ffdddd,stroke:#c62828,stroke-width:2px,color:#000
+    style E2 fill:#d4f1d4,stroke:#2e7d32,stroke-width:2px,color:#000
+    style A2 fill:#fff8dd,stroke:#f57f17,stroke-width:2px,color:#000
+    style X2 fill:#ffdddd,stroke:#c62828,stroke-width:2px,color:#000
+    style E3 fill:#d4f1d4,stroke:#2e7d32,stroke-width:2px,color:#000
+    style A3 fill:#fff8dd,stroke:#f57f17,stroke-width:2px,color:#000
+    style X3 fill:#ffdddd,stroke:#c62828,stroke-width:2px,color:#000
 ```
 
 ---

@@ -22,16 +22,17 @@
 **BVA Visualization**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph LR
-    A[Invalid<br/>< Min] --- B[Min] --- C[Min+1] --- D[...Valid Range...] --- E[Max-1] --- F[Max] --- G[Invalid<br/>> Max]
+    A["Không hợp lệ<br/>< Min"] --- B["Min<br/>⭐ Biên"] --- C["Min+1"] --- D["...Vùng hợp lệ..."] --- E["Max-1"] --- F["Max<br/>⭐ Biên"] --- G["Không hợp lệ<br/>> Max"]
     
-    style A fill:#ffcdd2,stroke:#c62828,stroke-width:2px
-    style B fill:#fff9c4,stroke:#f57f17,stroke-width:3px
-    style C fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
-    style D fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-    style E fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
-    style F fill:#fff9c4,stroke:#f57f17,stroke-width:3px
-    style G fill:#ffcdd2,stroke:#c62828,stroke-width:2px
+    style A fill:#ffdddd,stroke:#c62828,stroke-width:3px,color:#000
+    style B fill:#fff8dd,stroke:#f57f17,stroke-width:4px,color:#000
+    style C fill:#d9f3d9,stroke:#2e7d32,stroke-width:2px,color:#000
+    style D fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#000
+    style E fill:#d9f3d9,stroke:#2e7d32,stroke-width:2px,color:#000
+    style F fill:#fff8dd,stroke:#f57f17,stroke-width:4px,color:#000
+    style G fill:#ffdddd,stroke:#c62828,stroke-width:3px,color:#000
 ```
 
 **Rule**: Test ở Min, Min+1, Max-1, Max
@@ -39,30 +40,31 @@ graph LR
 **Ví dụ**: Age field (18-60)
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'18px', 'fontFamily':'Arial'}}}%%
 flowchart TD
-    subgraph Invalid["❌ Invalid"]
-        A[Age = 17<br/>Min - 1]
-        B[Age = 61<br/>Max + 1]
+    subgraph Invalid["❌ Không hợp lệ"]
+        A["Tuổi = 17<br/>Min - 1"]
+        B["Tuổi = 61<br/>Max + 1"]
     end
     
-    subgraph Boundary["⚠️ Boundaries - Test này!"]
-        C[Age = 18<br/>Min]
-        D[Age = 60<br/>Max]
+    subgraph Boundary["⚠️ Giá trị biên - Test ở đây!"]
+        C["Tuổi = 18<br/>Min"]
+        D["Tuổi = 60<br/>Max"]
     end
     
-    subgraph Valid["✅ Valid Range"]
-        E[Age = 19<br/>Min + 1]
-        F[Age = 30<br/>Middle]
-        G[Age = 59<br/>Max - 1]
+    subgraph Valid["✅ Vùng hợp lệ"]
+        E["Tuổi = 19<br/>Min + 1"]
+        F["Tuổi = 30<br/>Giữa"]
+        G["Tuổi = 59<br/>Max - 1"]
     end
     
-    style A fill:#ffcdd2,stroke:#c62828,stroke-width:2px
-    style B fill:#ffcdd2,stroke:#c62828,stroke-width:2px
-    style C fill:#fff9c4,stroke:#f57f17,stroke-width:3px
-    style D fill:#fff9c4,stroke:#f57f17,stroke-width:3px
-    style E fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
-    style F fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-    style G fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
+    style A fill:#ffdddd,stroke:#c62828,stroke-width:3px,color:#000
+    style B fill:#ffdddd,stroke:#c62828,stroke-width:3px,color:#000
+    style C fill:#fff8dd,stroke:#f57f17,stroke-width:4px,color:#000
+    style D fill:#fff8dd,stroke:#f57f17,stroke-width:4px,color:#000
+    style E fill:#d9f3d9,stroke:#2e7d32,stroke-width:2px,color:#000
+    style F fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#000
+    style G fill:#d9f3d9,stroke:#2e7d32,stroke-width:2px,color:#000
 ```
 
 **Test cases**:
@@ -82,41 +84,43 @@ flowchart TD
 **EP Visualization**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph TD
-    Input[Input Range] --> P1[Partition 1<br/>Invalid]
-    Input --> P2[Partition 2<br/>Valid]
-    Input --> P3[Partition 3<br/>Invalid]
+    Input["Vùng giá trị đầu vào"] --> P1["Phân vùng 1<br/>Không hợp lệ"]
+    Input --> P2["Phân vùng 2<br/>Hợp lệ"]
+    Input --> P3["Phân vùng 3<br/>Không hợp lệ"]
     
-    P1 --> T1[Chọn 1 giá trị<br/>đại diện]
-    P2 --> T2[Chọn 1 giá trị<br/>đại diện]
-    P3 --> T3[Chọn 1 giá trị<br/>đại diện]
+    P1 --> T1["Chọn 1 giá trị<br/>đại diện"]
+    P2 --> T2["Chọn 1 giá trị<br/>đại diện"]
+    P3 --> T3["Chọn 1 giá trị<br/>đại diện"]
     
-    style P1 fill:#ffcdd2,stroke:#c62828,stroke-width:2px
-    style P2 fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
-    style P3 fill:#ffcdd2,stroke:#c62828,stroke-width:2px
+    style P1 fill:#ffdddd,stroke:#c62828,stroke-width:3px,color:#000
+    style P2 fill:#d9f3d9,stroke:#2e7d32,stroke-width:3px,color:#000
+    style P3 fill:#ffdddd,stroke:#c62828,stroke-width:3px,color:#000
 ```
 
 **Ví dụ**: Discount based on age
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'18px', 'fontFamily':'Arial'}}}%%
 flowchart LR
-    subgraph P1["Partition 1: 0-17"]
-        A[No discount<br/>Chọn: Age = 10]
+    subgraph P1["Phân vùng 1: 0-17 tuổi"]
+        A["Không giảm giá<br/>Chọn: Tuổi = 10"]
     end
     
-    subgraph P2["Partition 2: 18-60"]
-        B[10% discount<br/>Chọn: Age = 30]
+    subgraph P2["Phân vùng 2: 18-60 tuổi"]
+        B["Giảm 10%<br/>Chọn: Tuổi = 30"]
     end
     
-    subgraph P3["Partition 3: 61+"]
-        C[20% discount<br/>Chọn: Age = 65]
+    subgraph P3["Phân vùng 3: 61+ tuổi"]
+        C["Giảm 20%<br/>Chọn: Tuổi = 65"]
     end
     
     P1 --> P2 --> P3
     
-    style P1 fill:#ffebee,stroke:#c62828,stroke-width:2px
-    style P2 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-    style P3 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    style P1 fill:#ffe8e8,stroke:#c62828,stroke-width:3px
+    style P2 fill:#d4f1d4,stroke:#2e7d32,stroke-width:3px
+    style P3 fill:#d9eeff,stroke:#1565c0,stroke-width:3px
 ```
 
 **Test cases** (chọn 1 giá trị đại diện mỗi partition):
@@ -133,17 +137,18 @@ flowchart LR
 **Ví dụ**: Login logic
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 flowchart TD
-    Start([User Login]) --> U{Valid<br/>Username?}
-    U -->|Yes| P{Valid<br/>Password?}
-    U -->|No| R3[❌ Invalid Username]
-    P -->|Yes| R1[✅ Login Success]
-    P -->|No| R2[❌ Invalid Password]
+    Start(["Người dùng Login"]) --> U{"Username<br/>hợp lệ?"}
+    U -->|Có| P{"Password<br/>hợp lệ?"}
+    U -->|Không| R3["❌ Username<br/>không hợp lệ"]
+    P -->|Có| R1["✅ Login<br/>thành công"]
+    P -->|Không| R2["❌ Password<br/>không đúng"]
     
-    style Start fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    style R1 fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
-    style R2 fill:#ffcdd2,stroke:#c62828,stroke-width:2px
-    style R3 fill:#ffcdd2,stroke:#c62828,stroke-width:2px
+    style Start fill:#d9eeff,stroke:#1565c0,stroke-width:3px,color:#000
+    style R1 fill:#d9f3d9,stroke:#2e7d32,stroke-width:3px,color:#000
+    style R2 fill:#ffdddd,stroke:#c62828,stroke-width:3px,color:#000
+    style R3 fill:#ffdddd,stroke:#c62828,stroke-width:3px,color:#000
 ```
 
 **Decision Table**:

@@ -19,47 +19,49 @@
 **Hierarchy của Requirements Documents**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph TD
-    A[📋 BRD<br/>Business Requirements] --> B[📄 FRS/SRS<br/>Functional Requirements]
-    B --> C[📝 User Stories<br/>Agile Format]
-    C --> D[✅ Acceptance Criteria<br/>Test Conditions]
-    D --> E[🧪 Test Cases<br/>Detailed Tests]
+    A["📋 BRD<br/>Yêu cầu nghiệp vụ<br/>Business Requirements"] --> B["📄 FRS/SRS<br/>Đặc tả chức năng<br/>Functional Requirements"]
+    B --> C["📝 User Story<br/>Câu chuyện người dùng<br/>Định dạng Agile"]
+    C --> D["✅ Acceptance Criteria<br/>Tiêu chí chấp nhận<br/>Điều kiện test"]
+    D --> E["🧪 Test Cases<br/>Các ca kiểm thử<br/>Chi tiết từng test"]
     
-    style A fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
-    style B fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
-    style C fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-    style D fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style E fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    style A fill:#d9eeff,stroke:#1565c0,stroke-width:4px,color:#000
+    style B fill:#f0dff5,stroke:#6a1b9a,stroke-width:3px,color:#000
+    style C fill:#ffe5cc,stroke:#ef6c00,stroke-width:3px,color:#000
+    style D fill:#fff8dd,stroke:#f57f17,stroke-width:3px,color:#000
+    style E fill:#d4f1d4,stroke:#2e7d32,stroke-width:3px,color:#000
 ```
 
 **So sánh các loại documents**:
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'18px', 'fontFamily':'Arial'}}}%%
 flowchart LR
-    subgraph BRD["📋 BRD - Business Requirements"]
-        B1[High-level goals]
-        B2[Stakeholder needs]
-        B3[Business objectives]
+    subgraph BRD["📋 BRD - Yêu cầu nghiệp vụ"]
+        B1["Mục tiêu cấp cao"]
+        B2["Nhu cầu stakeholder"]
+        B3["Mục tiêu kinh doanh"]
     end
     
-    subgraph SRS["📄 SRS/FRS - Software Requirements"]
-        S1[Detailed functions]
-        S2[Technical specs]
-        S3[System behavior]
+    subgraph SRS["📄 SRS/FRS - Đặc tả phần mềm"]
+        S1["Chi tiết chức năng"]
+        S2["Đặc tả kỹ thuật"]
+        S3["Hành vi hệ thống"]
     end
     
     subgraph US["📝 User Story - Agile"]
-        U1[As a user...]
-        U2[I want...]
-        U3[So that...]
+        U1["Vai trò người dùng..."]
+        U2["Tôi muốn..."]
+        U3["Để mà..."]
     end
     
     BRD --> SRS
     SRS --> US
     
-    style BRD fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    style SRS fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
-    style US fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
+    style BRD fill:#d9eeff,stroke:#1565c0,stroke-width:3px
+    style SRS fill:#f0dff5,stroke:#6a1b9a,stroke-width:3px
+    style US fill:#ffe5cc,stroke:#ef6c00,stroke-width:3px
 ```
 
 #### BRD (Business Requirements Document)
@@ -86,13 +88,14 @@ So that [benefit]
 ```
 
 ```mermaid
-graph LR
-    A[👤 As a<br/>Role] --> B[🎯 I want<br/>Feature]
-    B --> C[✨ So that<br/>Benefit]
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
+flowchart TD
+    A["👤 Là một<br/>As a<br/>Vai trò"] --> B["🎯 Tôi muốn<br/>I want<br/>Tính năng"]
+    B --> C["✨ Để mà<br/>So that<br/>Lợi ích"]
     
-    style A fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    style B fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style C fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
+    style A fill:#d9eeff,stroke:#1565c0,stroke-width:3px,color:#000
+    style B fill:#fff8dd,stroke:#f57f17,stroke-width:3px,color:#000
+    style C fill:#d9f3d9,stroke:#2e7d32,stroke-width:3px,color:#000
 ```
 
 **Example**:

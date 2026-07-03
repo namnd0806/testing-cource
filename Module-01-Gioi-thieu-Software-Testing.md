@@ -66,25 +66,29 @@ Sau khi hoàn thành module này, học viên sẽ:
 **Mối quan hệ giữa QA, QC và Testing**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph TD
-    subgraph "Quality Assurance (QA) - Toàn bộ quy trình"
-        A[🎯 QA - Process Oriented<br/>Ngăn ngừa lỗi - Proactive]
+    subgraph QA["QA - Đảm bảo chất lượng<br/>Toàn bộ quy trình"]
+        A["🎯 Quality Assurance<br/><br/>Tập trung: QUY TRÌNH<br/>Mục đích: NGĂN NGỪA LỖI<br/>Cách tiếp cận: CHỦ ĐỘNG"]
         
-        subgraph "Quality Control (QC) - Kiểm soát sản phẩm"
-            B[🔍 QC - Product Oriented<br/>Phát hiện lỗi - Reactive]
+        subgraph QC["QC - Kiểm soát chất lượng<br/>Kiểm tra sản phẩm"]
+            B["🔍 Quality Control<br/><br/>Tập trung: SẢN PHẨM<br/>Mục đích: PHÁT HIỆN LỖI<br/>Cách tiếp cận: PHẢN ỨNG"]
             
-            subgraph "Testing - Thực thi test"
-                C[🧪 Testing - Execution<br/>Tìm lỗi bằng test cases]
+            subgraph TEST["Testing - Kiểm thử<br/>Thực thi test"]
+                C["🧪 Testing<br/><br/>Tập trung: THỰC THI<br/>Mục đích: TÌM LỖI<br/>Phương pháp: CHẠY TEST"]
             end
         end
     end
     
-    A --> B
-    B --> C
+    A ==> B
+    B ==> C
     
-    style A fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
-    style B fill:#fff3e0,stroke:#ef6c00,stroke-width:3px
-    style C fill:#e8f5e9,stroke:#2e7d32,stroke-width:3px
+    style A fill:#cfe9ff,stroke:#0d47a1,stroke-width:4px,color:#000
+    style B fill:#ffe5cc,stroke:#e65100,stroke-width:4px,color:#000
+    style C fill:#d4f1d4,stroke:#1b5e20,stroke-width:4px,color:#000
+    style QA fill:#e3f2fd,stroke:#0d47a1,stroke-width:3px
+    style QC fill:#fff3e0,stroke:#e65100,stroke-width:3px
+    style TEST fill:#e8f5e9,stroke:#1b5e20,stroke-width:3px
 ```
 
 **Phân biệt chi tiết**:
@@ -196,36 +200,38 @@ flowchart LR
 **7 nguyên tắc nền tảng của ISTQB**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 mindmap
   root((7 Nguyên tắc<br/>Testing))
-    1[1. Testing shows<br/>presence of defects]
-    2[2. Exhaustive testing<br/>is impossible]
-    3[3. Early testing<br/>saves money]
-    4[4. Defects cluster<br/>together]
-    5[5. Pesticide<br/>paradox]
-    6[6. Testing is<br/>context dependent]
-    7[7. Absence of errors<br/>fallacy]
+    1[1. Testing chỉ chứng minh<br/>CÓ lỗi]
+    2[2. Không thể test<br/>hết tất cả]
+    3[3. Test sớm<br/>tiết kiệm chi phí]
+    4[4. Lỗi tập trung<br/>ở vài modules]
+    5[5. Test case cũ<br/>không tìm bug mới]
+    6[6. Mỗi app<br/>test khác nhau]
+    7[7. Không bug<br/>≠ App tốt]
 ```
 
 **Tóm tắt 7 nguyên tắc**:
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph TD
-    P1[1️⃣ Testing shows presence of defects<br/>Tìm thấy bug ≠ Không còn bug] 
-    P2[2️⃣ Exhaustive testing is impossible<br/>Không thể test hết mọi trường hợp]
-    P3[3️⃣ Early testing saves time & money<br/>Test sớm = Tiết kiệm chi phí]
-    P4[4️⃣ Defects cluster together<br/>80% bugs ở 20% modules]
-    P5[5️⃣ Pesticide paradox<br/>Test case cũ không tìm bug mới]
-    P6[6️⃣ Testing is context dependent<br/>Mỗi app test khác nhau]
-    P7[7️⃣ Absence of errors fallacy<br/>Không bug ≠ App tốt]
+    P1["1️⃣ Testing chỉ chứng minh CÓ lỗi<br/>Tìm thấy bug ≠ Không còn bug"] 
+    P2["2️⃣ Không thể test hết mọi trường hợp<br/>Phải ưu tiên test cases quan trọng"]
+    P3["3️⃣ Test sớm tiết kiệm chi phí<br/>Test sớm = Chi phí fix thấp"]
+    P4["4️⃣ Lỗi tập trung ở vài modules<br/>80% bugs ở 20% modules"]
+    P5["5️⃣ Test case cũ không tìm bug mới<br/>Phải update test cases thường xuyên"]
+    P6["6️⃣ Mỗi app test khác nhau<br/>Banking ≠ Gaming ≠ E-commerce"]
+    P7["7️⃣ Không bug ≠ App tốt<br/>Phải đáp ứng nhu cầu người dùng"]
     
-    style P1 fill:#ffcdd2,stroke:#c62828,stroke-width:2px
-    style P2 fill:#f8bbd0,stroke:#880e4f,stroke-width:2px
-    style P3 fill:#e1bee7,stroke:#6a1b9a,stroke-width:2px
-    style P4 fill:#c5cae9,stroke:#283593,stroke-width:2px
-    style P5 fill:#bbdefb,stroke:#0d47a1,stroke-width:2px
-    style P6 fill:#b2dfdb,stroke:#00695c,stroke-width:2px
-    style P7 fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
+    style P1 fill:#ffdddd,stroke:#c62828,stroke-width:3px,color:#000
+    style P2 fill:#ffe0ee,stroke:#880e4f,stroke-width:3px,color:#000
+    style P3 fill:#f0dff5,stroke:#6a1b9a,stroke-width:3px,color:#000
+    style P4 fill:#dde3f7,stroke:#283593,stroke-width:3px,color:#000
+    style P5 fill:#d9eeff,stroke:#0d47a1,stroke-width:3px,color:#000
+    style P6 fill:#d0f0ee,stroke:#00695c,stroke-width:3px,color:#000
+    style P7 fill:#d9f3d9,stroke:#2e7d32,stroke-width:3px,color:#000
 ```
 
 ---
@@ -367,20 +373,21 @@ Một ứng dụng banking cho phép chuyển tiền. Nếu không test kỹ:
 
 ### Ví dụ 2: Early Testing saves money
 
-**Cost of Bug Fix tăng theo thời gian**
+**Chi phí fix bug tăng theo thời gian**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph LR
-    A[Requirements<br/>$100] --> B[Design<br/>$500]
-    B --> C[Development<br/>$1,000]
-    C --> D[Testing<br/>$5,000]
-    D --> E[Production<br/>$10,000+]
+    A["Giai đoạn<br/>Requirements<br/>💰 $100"] --> B["Giai đoạn<br/>Design<br/>💰 $500"]
+    B --> C["Giai đoạn<br/>Development<br/>💰 $1,000"]
+    C --> D["Giai đoạn<br/>Testing<br/>💰 $5,000"]
+    D --> E["Giai đoạn<br/>Production<br/>💰 $10,000+"]
     
-    style A fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
-    style B fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style C fill:#ffe0b2,stroke:#ef6c00,stroke-width:2px
-    style D fill:#ffccbc,stroke:#d84315,stroke-width:2px
-    style E fill:#ffcdd2,stroke:#c62828,stroke-width:3px
+    style A fill:#d9f3d9,stroke:#2e7d32,stroke-width:3px,color:#000
+    style B fill:#fff8dd,stroke:#f57f17,stroke-width:3px,color:#000
+    style C fill:#ffe8cc,stroke:#ef6c00,stroke-width:3px,color:#000
+    style D fill:#ffd9cc,stroke:#d84315,stroke-width:3px,color:#000
+    style E fill:#ffdddd,stroke:#c62828,stroke-width:4px,color:#000
 ```
 
 | Giai đoạn phát hiện lỗi | Chi phí fix | Lý do |

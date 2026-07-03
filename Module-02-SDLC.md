@@ -22,21 +22,22 @@ Sau khi hoàn thành module này, học viên sẽ:
 **Các giai đoạn chính**:
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph TD
-    A[🎯 PLANNING<br/>Lập kế hoạch] --> B[📋 REQUIREMENTS<br/>ANALYSIS<br/>Phân tích yêu cầu]
-    B --> C[🎨 DESIGN<br/>Thiết kế]
-    C --> D[💻 DEVELOPMENT<br/>Phát triển]
-    D --> E[🧪 TESTING<br/>Kiểm thử]
-    E --> F[🚀 DEPLOYMENT<br/>Triển khai]
-    F --> G[🔧 MAINTENANCE<br/>Bảo trì]
+    A["🎯 LẬP KẾ HOẠCH<br/>Planning"] --> B["📋 PHÂN TÍCH<br/>YÊU CẦU<br/>Requirements"]
+    B --> C["🎨 THIẾT KẾ<br/>Design"]
+    C --> D["💻 PHÁT TRIỂN<br/>Development"]
+    D --> E["🧪 KIỂM THỬ<br/>Testing"]
+    E --> F["🚀 TRIỂN KHAI<br/>Deployment"]
+    F --> G["🔧 BẢO TRÌ<br/>Maintenance"]
     
-    style A fill:#e1f5ff,stroke:#01579b,stroke-width:2px
-    style B fill:#fff3e0,stroke:#e65100,stroke-width:2px
-    style C fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
-    style D fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
-    style E fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style F fill:#fce4ec,stroke:#880e4f,stroke-width:2px
-    style G fill:#e0f2f1,stroke:#004d40,stroke-width:2px
+    style A fill:#d9eeff,stroke:#01579b,stroke-width:3px,color:#000
+    style B fill:#ffe5cc,stroke:#e65100,stroke-width:3px,color:#000
+    style C fill:#f0dff5,stroke:#4a148c,stroke-width:3px,color:#000
+    style D fill:#d4f1d4,stroke:#1b5e20,stroke-width:3px,color:#000
+    style E fill:#fff8dd,stroke:#f57f17,stroke-width:3px,color:#000
+    style F fill:#ffd9ee,stroke:#880e4f,stroke-width:3px,color:#000
+    style G fill:#d0f4f2,stroke:#004d40,stroke-width:3px,color:#000
 ```
 
 **Chi tiết từng giai đoạn**:
@@ -58,19 +59,20 @@ graph TD
 **Mô hình thác nước - Tuần tự từ trên xuống**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph TD
-    A[📋 Requirements<br/>Phân tích yêu cầu] ==> B[🎨 Design<br/>Thiết kế]
-    B ==> C[💻 Development<br/>Phát triển]
-    C ==> D[🧪 Testing<br/>Kiểm thử]
-    D ==> E[🚀 Deployment<br/>Triển khai]
-    E ==> F[🔧 Maintenance<br/>Bảo trì]
+    A["📋 YÊU CẦU<br/>Requirements<br/>Phân tích yêu cầu"] ==> B["🎨 THIẾT KẾ<br/>Design<br/>Thiết kế hệ thống"]
+    B ==> C["💻 PHÁT TRIỂN<br/>Development<br/>Viết code"]
+    C ==> D["🧪 KIỂM THỬ<br/>Testing<br/>Test toàn bộ"]
+    D ==> E["🚀 TRIỂN KHAI<br/>Deployment<br/>Đưa vào sử dụng"]
+    E ==> F["🔧 BẢO TRÌ<br/>Maintenance<br/>Hỗ trợ & sửa lỗi"]
     
-    style A fill:#ffebee,stroke:#c62828,stroke-width:3px
-    style B fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
-    style C fill:#e8f5e9,stroke:#2e7d32,stroke-width:3px
-    style D fill:#fff3e0,stroke:#ef6c00,stroke-width:3px
-    style E fill:#f3e5f5,stroke:#6a1b9a,stroke-width:3px
-    style F fill:#e0f2f1,stroke:#00695c,stroke-width:3px
+    style A fill:#ffe8e8,stroke:#c62828,stroke-width:4px,color:#000
+    style B fill:#d9eeff,stroke:#1565c0,stroke-width:4px,color:#000
+    style C fill:#d4f1d4,stroke:#2e7d32,stroke-width:4px,color:#000
+    style D fill:#ffe5cc,stroke:#ef6c00,stroke-width:4px,color:#000
+    style E fill:#f0dff5,stroke:#6a1b9a,stroke-width:4px,color:#000
+    style F fill:#d0f4f2,stroke:#00695c,stroke-width:4px,color:#000
 ```
 
 > ⚠️ **Lưu ý**: Không thể quay lại giai đoạn trước! Mỗi phase phải hoàn thành 100% mới chuyển tiếp.
@@ -105,35 +107,36 @@ graph TD
 **Mô hình chữ V - Testing song song với Development**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph TD
-    subgraph "Development Phase"
-    A[📋 Requirements<br/>Analysis] --> B[🎯 System<br/>Design]
-    B --> C[🏗️ Architecture<br/>Design]
-    C --> D[📦 Module<br/>Design]
-    D --> E[💻 CODING]
+    subgraph "Giai đoạn phát triển"
+    A["📋 Phân tích<br/>yêu cầu"] --> B["🎯 Thiết kế<br/>hệ thống"]
+    B --> C["🏗️ Thiết kế<br/>kiến trúc"]
+    C --> D["📦 Thiết kế<br/>module"]
+    D --> E["💻 VIẾT CODE"]
     end
     
-    subgraph "Testing Phase"
-    E --> F[🧩 Unit<br/>Testing]
-    F --> G[🔗 Integration<br/>Testing]
-    G --> H[🖥️ System<br/>Testing]
-    H --> I[✅ UAT]
+    subgraph "Giai đoạn kiểm thử"
+    E --> F["🧩 Unit Test<br/>Test từng module"]
+    F --> G["🔗 Integration Test<br/>Test tích hợp"]
+    G --> H["🖥️ System Test<br/>Test toàn hệ thống"]
+    H --> I["✅ UAT<br/>Người dùng thử"]
     end
     
-    A -.Validates.-> I
-    B -.Validates.-> H
-    C -.Validates.-> G
-    D -.Validates.-> F
+    A -.Kiểm tra yêu cầu.-> I
+    B -.Kiểm tra thiết kế.-> H
+    C -.Kiểm tra kiến trúc.-> G
+    D -.Kiểm tra module.-> F
     
-    style A fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    style B fill:#e8eaf6,stroke:#3949ab,stroke-width:2px
-    style C fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
-    style D fill:#fce4ec,stroke:#c2185b,stroke-width:2px
-    style E fill:#fff9c4,stroke:#f57f17,stroke-width:3px
-    style F fill:#ffebee,stroke:#c62828,stroke-width:2px
-    style G fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-    style H fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-    style I fill:#e0f2f1,stroke:#00695c,stroke-width:2px
+    style A fill:#d9eeff,stroke:#1565c0,stroke-width:3px,color:#000
+    style B fill:#dde3f7,stroke:#3949ab,stroke-width:3px,color:#000
+    style C fill:#f0dff5,stroke:#6a1b9a,stroke-width:3px,color:#000
+    style D fill:#ffd9ee,stroke:#c2185b,stroke-width:3px,color:#000
+    style E fill:#fff8dd,stroke:#f57f17,stroke-width:4px,color:#000
+    style F fill:#ffe8e8,stroke:#c62828,stroke-width:3px,color:#000
+    style G fill:#ffe5cc,stroke:#ef6c00,stroke-width:3px,color:#000
+    style H fill:#d4f1d4,stroke:#2e7d32,stroke-width:3px,color:#000
+    style I fill:#d0f4f2,stroke:#00695c,stroke-width:3px,color:#000
 ```
 
 **Mapping giữa Development và Testing**:
@@ -174,53 +177,54 @@ graph TD
 **Mô hình Agile - Lặp đi lặp lại, linh hoạt**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph LR
-    subgraph "Sprint 1 (2-4 weeks)"
-    A1[📋 Plan] --> B1[🎨 Design]
-    B1 --> C1[💻 Dev]
-    C1 --> D1[🧪 Test]
-    D1 --> E1[📊 Review]
+    subgraph "Sprint 1 (2-4 tuần)"
+    A1["📋 Lập<br/>kế hoạch"] --> B1["🎨 Thiết kế"]
+    B1 --> C1["💻 Phát triển"]
+    C1 --> D1["🧪 Kiểm thử"]
+    D1 --> E1["📊 Đánh giá"]
     end
     
-    E1 --> |v1.0| F[🚀]
+    E1 --> |v1.0| F["🚀"]
     
     subgraph "Sprint 2"
-    A2[📋 Plan] --> B2[🎨 Design]
-    B2 --> C2[💻 Dev]
-    C2 --> D2[🧪 Test]
-    D2 --> E2[📊 Review]
+    A2["📋 Lập<br/>kế hoạch"] --> B2["🎨 Thiết kế"]
+    B2 --> C2["💻 Phát triển"]
+    C2 --> D2["🧪 Kiểm thử"]
+    D2 --> E2["📊 Đánh giá"]
     end
     
     F --> A2
-    E2 --> |v1.1| G[🚀]
+    E2 --> |v1.1| G["🚀"]
     
     subgraph "Sprint 3"
-    A3[📋 Plan] --> B3[🎨 Design]
-    B3 --> C3[💻 Dev]
-    C3 --> D3[🧪 Test]
-    D3 --> E3[📊 Review]
+    A3["📋 Lập<br/>kế hoạch"] --> B3["🎨 Thiết kế"]
+    B3 --> C3["💻 Phát triển"]
+    C3 --> D3["🧪 Kiểm thử"]
+    D3 --> E3["📊 Đánh giá"]
     end
     
     G --> A3
-    E3 --> |v1.2| H[🚀 Release]
+    E3 --> |v1.2| H["🚀 Phát hành"]
     
-    style A1 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    style B1 fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
-    style C1 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-    style D1 fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-    style E1 fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+    style A1 fill:#d9eeff,stroke:#1565c0,stroke-width:3px,color:#000
+    style B1 fill:#f0dff5,stroke:#6a1b9a,stroke-width:3px,color:#000
+    style C1 fill:#d4f1d4,stroke:#2e7d32,stroke-width:3px,color:#000
+    style D1 fill:#ffe5cc,stroke:#ef6c00,stroke-width:3px,color:#000
+    style E1 fill:#fff8dd,stroke:#f57f17,stroke-width:3px,color:#000
     
-    style A2 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    style B2 fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
-    style C2 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-    style D2 fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-    style E2 fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+    style A2 fill:#d9eeff,stroke:#1565c0,stroke-width:3px,color:#000
+    style B2 fill:#f0dff5,stroke:#6a1b9a,stroke-width:3px,color:#000
+    style C2 fill:#d4f1d4,stroke:#2e7d32,stroke-width:3px,color:#000
+    style D2 fill:#ffe5cc,stroke:#ef6c00,stroke-width:3px,color:#000
+    style E2 fill:#fff8dd,stroke:#f57f17,stroke-width:3px,color:#000
     
-    style A3 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    style B3 fill:#f3e5f5,stroke:#6a1b9a,stroke-width:2px
-    style C3 fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
-    style D3 fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
-    style E3 fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+    style A3 fill:#d9eeff,stroke:#1565c0,stroke-width:3px,color:#000
+    style B3 fill:#f0dff5,stroke:#6a1b9a,stroke-width:3px,color:#000
+    style C3 fill:#d4f1d4,stroke:#2e7d32,stroke-width:3px,color:#000
+    style D3 fill:#ffe5cc,stroke:#ef6c00,stroke-width:3px,color:#000
+    style E3 fill:#fff8dd,stroke:#f57f17,stroke-width:3px,color:#000
 ```
 
 > ✨ **Key Point**: Mỗi Sprint deliver working software có thể dùng được!  
@@ -263,20 +267,21 @@ graph LR
 **DevOps - Phát triển và vận hành liên tục**
 
 ```mermaid
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'20px', 'fontFamily':'Arial'}}}%%
 graph LR
-    A[💻 CODE<br/>Develop] --> B[🔨 BUILD<br/>Compile]
-    B --> C[🧪 TEST<br/>Automated Tests]
-    C --> D[🚀 DEPLOY<br/>to Production]
-    D --> E[⚙️ OPERATE<br/>Run & Manage]
-    E --> F[📊 MONITOR<br/>Logs & Metrics]
-    F --> |Feedback| A
+    A["💻 VIẾT CODE<br/>Code<br/>Develop"] --> B["🔨 BUILD<br/>Biên dịch"]
+    B --> C["🧪 TEST<br/>Tự động test"]
+    C --> D["🚀 DEPLOY<br/>Triển khai"]
+    D --> E["⚙️ VẬN HÀNH<br/>Operate<br/>Chạy hệ thống"]
+    E --> F["📊 GIÁM SÁT<br/>Monitor<br/>Theo dõi"]
+    F --> |Phản hồi| A
     
-    style A fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
-    style B fill:#fff3e0,stroke:#ef6c00,stroke-width:3px
-    style C fill:#e8f5e9,stroke:#2e7d32,stroke-width:3px
-    style D fill:#f3e5f5,stroke:#6a1b9a,stroke-width:3px
-    style E fill:#fff9c4,stroke:#f57f17,stroke-width:3px
-    style F fill:#ffebee,stroke:#c62828,stroke-width:3px
+    style A fill:#d9eeff,stroke:#1565c0,stroke-width:4px,color:#000
+    style B fill:#ffe5cc,stroke:#ef6c00,stroke-width:4px,color:#000
+    style C fill:#d4f1d4,stroke:#2e7d32,stroke-width:4px,color:#000
+    style D fill:#f0dff5,stroke:#6a1b9a,stroke-width:4px,color:#000
+    style E fill:#fff8dd,stroke:#f57f17,stroke-width:4px,color:#000
+    style F fill:#ffe8e8,stroke:#c62828,stroke-width:4px,color:#000
 ```
 
 **CI/CD Pipeline Flow**:
